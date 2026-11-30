@@ -47,14 +47,12 @@ app.use(
       const bearerToken = req.headers['authorization']
       const token = bearerToken && bearerToken.split(' ')[1];
 
-      console.log('token', token)
-
       if (token == null || !process.env.JWT_SECRET) {
         return { currentUser: null }
+
       }
       try {
         const user = jwt.verify(token, process.env.JWT_SECRET) as AuthTokenPayload;
-        console.log('here')
         return { currentUser: user };
       } catch {
         return { currentUser: null };
